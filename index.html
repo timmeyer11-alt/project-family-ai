@@ -3,66 +3,169 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Project Family.ai</title>
-<meta name="description" content="Project Family.ai teaches everyday people how to use AI to make life better for themselves and their families.">
+<title>Yes, AI happened. We're here to help. | Project Family.ai</title>
+<meta name="description" content="Few were taught how to use it. We're here to help.">
 <meta name="theme-color" content="#FAFAF8">
-<meta property="og:title" content="Project Family.ai">
-<meta property="og:description" content="AI, thought about simply. For our communities.">
-<link rel="icon" type="image/png" href="favicon.png">
+<meta property="og:title" content="Yes, AI happened. We're here to help. | Project Family.ai">
+<meta property="og:description" content="Few were taught how to use it. We're here to help.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://projectfamilyai.com/">
+<meta property="og:image" content="https://projectfamilyai.com/brand/pfai-master-mark-peach-on-dark.png">
+<meta property="og:image:alt" content="Project Family.ai logo: a forest green human profile joined to a coral profile with a circuit chip.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Yes, AI happened. We're here to help. | Project Family.ai">
+<meta name="twitter:description" content="Few were taught how to use it. We're here to help.">
+<meta name="twitter:image" content="https://projectfamilyai.com/brand/pfai-master-mark-peach-on-dark.png">
+<meta name="twitter:image:alt" content="Project Family.ai logo: a forest green human profile joined to a coral profile with a circuit chip.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:"Inter";src:url("fonts/inter-var.woff2") format("woff2");font-weight:200 600;font-display:swap}
-/* Brand tokens: 02 Marketing & Brand / 02 Brand System / pfai-brand-tokens.css */
+@font-face{font-family:"Inter";src:url("/fonts/inter-var.woff2") format("woff2");font-weight:200 600;font-display:swap}
+/* Brand tokens: Forest #1B4332, Coral #FF6F61 */
 :root{
-  --pfai-forest:#1B4332; --pfai-coral:#FF6F61; --pfai-mid-green:#2D6A4F; --pfai-light-green:#40916C;
-  --pfai-near-black:#0B0F0E; --pfai-off-white:#FAFAF8; --pfai-white:#FFFFFF;
+  --pfai-forest:#1B4332;
+  --pfai-coral:#FF6F61;
+  --pfai-near-black:#0B0F0E;
+  --pfai-off-white:#FAFAF8;
+  --pfai-white:#FFFFFF;
   --pfai-font-sans:"Inter","Helvetica Neue",Arial,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--pfai-off-white)}
-body{font-family:var(--pfai-font-sans);color:var(--pfai-near-black);background:var(--pfai-off-white);
-  min-height:100vh;min-height:100svh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased;line-height:1.6}
-main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:72px 28px 48px}
-.wordmark{font-size:15px;font-weight:600;letter-spacing:-.005em;color:var(--pfai-forest);margin-bottom:40px}
-.wordmark span{color:var(--pfai-coral)}
+body{
+  font-family:var(--pfai-font-sans);
+  color:var(--pfai-near-black);
+  background:var(--pfai-off-white);
+  min-height:100vh;
+  min-height:100svh;
+  display:flex;
+  flex-direction:column;
+  -webkit-font-smoothing:antialiased;
+  line-height:1.6;
+}
+main{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:safe center;
+  text-align:center;
+  padding:72px 28px 48px;
+}
+.wordmark{
+  font-size:15px;
+  font-weight:600;
+  letter-spacing:-.005em;
+  color:var(--pfai-forest);
+  margin-bottom:40px;
+}
 /* Official master mark, file unchanged. The wrapper only hides the file's transparent padding. */
 .logo{position:relative;width:200px;aspect-ratio:612/495;overflow:hidden;margin-bottom:48px}
 .logo img{position:absolute;width:250.98%;height:auto;left:-73.53%;top:-35.15%;display:block}
-h1{font-weight:600;font-size:clamp(32px,5vw,60px);line-height:1.12;letter-spacing:-.025em;color:var(--pfai-forest);max-width:20ch}
-h1 .l2{display:block;color:var(--pfai-mid-green)}
-.lede{margin-top:24px;max-width:36ch;text-wrap:balance;font-size:clamp(17px,1.4vw,19px);font-weight:400;color:var(--pfai-near-black)}
-.btn{display:inline-block;margin-top:40px;padding:15px 32px;border-radius:999px;background:var(--pfai-coral);color:var(--pfai-near-black);
-  text-decoration:none;font-weight:600;font-size:16px;letter-spacing:.01em;transition:background .3s,color .3s}
-.btn:hover,.btn:focus-visible{background:var(--pfai-forest);color:var(--pfai-white);outline:none}
-.btn:focus-visible{box-shadow:0 0 0 3px var(--pfai-off-white),0 0 0 5px var(--pfai-light-green)}
-footer{padding:0 28px 36px;text-align:center;font-size:13px;color:var(--pfai-mid-green)}
+h1{
+  font-weight:600;
+  font-size:clamp(36px,6vw,64px);
+  line-height:1.08;
+  letter-spacing:-.03em;
+  color:var(--pfai-forest);
+  max-width:16ch;
+  text-wrap:balance;
+}
+.sub{
+  margin-top:18px;
+  max-width:28ch;
+  font-size:clamp(20px,2.4vw,28px);
+  font-weight:500;
+  line-height:1.3;
+  letter-spacing:-.02em;
+  color:var(--pfai-forest);
+  text-wrap:balance;
+}
+.line{
+  margin-top:14px;
+  max-width:22ch;
+  font-size:clamp(20px,2.4vw,28px);
+  font-weight:500;
+  line-height:1.3;
+  letter-spacing:-.02em;
+  color:var(--pfai-forest);
+  text-wrap:balance;
+}
+.btn{
+  display:inline-block;
+  margin-top:40px;
+  padding:15px 32px;
+  border-radius:999px;
+  background:var(--pfai-coral);
+  color:var(--pfai-near-black);
+  text-decoration:none;
+  font-weight:600;
+  font-size:16px;
+  letter-spacing:.01em;
+  line-height:1.2;
+  max-width:100%;
+  transition:background .3s,color .3s;
+}
+.btn:hover{background:var(--pfai-forest);color:var(--pfai-white)}
+.btn:focus-visible{
+  outline:3px solid var(--pfai-forest);
+  outline-offset:3px;
+}
+footer{
+  padding:8px 28px calc(32px + env(safe-area-inset-bottom,0px));
+  text-align:center;
+  color:var(--pfai-forest);
+}
+.tagline{font-size:15px;font-weight:500;line-height:1.45;text-wrap:balance}
+.legal{margin-top:8px;font-size:13px;font-weight:400;line-height:1.45;color:var(--pfai-near-black);text-wrap:balance}
 
-/* restrained reveal */
-.r{opacity:0;transform:translateY(12px);transition:opacity 1.2s ease,transform 1.2s ease}
+.js .r{opacity:0;transform:translateY(12px)}
+.r{transition:opacity 1.2s ease,transform 1.2s ease}
 .r.in{opacity:1;transform:none}
-.d1{transition-delay:.3s}.d2{transition-delay:.8s}.d3{transition-delay:1.3s}
-@media (prefers-reduced-motion:reduce){.r{opacity:1;transform:none;transition:none}}
+.d1{transition-delay:.15s}
+.d2{transition-delay:.3s}
+.d3{transition-delay:.45s}
+.d4{transition-delay:.6s}
+@media (prefers-reduced-motion:reduce){
+  .js .r{opacity:1;transform:none;transition:none}
+}
 @media (max-width:520px){
-  main{padding:56px 24px 40px}
+  main{padding:48px 24px 36px}
   .wordmark{margin-bottom:32px}
-  .logo{width:160px;margin-bottom:40px}
+  .logo{width:160px;margin-bottom:36px}
+  .btn{padding:15px 24px}
+}
+@media (max-width:360px){
+  h1{font-size:32px}
+  .sub,.line{font-size:18px}
 }
 </style>
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <main>
-  <div class="wordmark r">Project Family<span>.ai</span></div>
-  <div class="logo r"><img src="brand/pfai-master-mark-peach-on-dark.png" alt="Project Family.ai logo: a human head in forest green and an AI head in coral with a circuit chip, back to back" width="1536" height="1024"></div>
-  <h1 class="r d1">Something changed.<span class="l2">Few were shown how.</span></h1>
-  <p class="lede r d2">AI, thought about simply. For our communities.</p>
-  <a class="btn r d3" href="mailto:tim@projectfamilyai.com?subject=Hello">Begin a conversation</a>
+  <p class="wordmark r">Project Family.ai</p>
+  <div class="logo r"><img src="/brand/pfai-master-mark-peach-on-dark.png" alt="Project Family.ai logo: a forest green human profile joined to a coral profile with a circuit chip." width="1536" height="1024"></div>
+  <h1 class="r d1">Yes, AI happened.</h1>
+  <p class="sub r d2">Few were taught how to use it.</p>
+  <p class="line r d3">We're here to help.</p>
+  <a class="btn r d4" href="mailto:tim@projectfamilyai.com?subject=Hello">Begin a conversation</a>
 </main>
-<footer>© 2026 Project Family.ai LLC · Minnesota</footer>
+<footer>
+  <p class="tagline">AI, taught simply. For you and your family.</p>
+  <p class="legal">© 2026 Project Family.ai LLC · Minnesota</p>
+</footer>
 <script>
 (function(){
-  var els=document.querySelectorAll('.r');
-  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var els=document.querySelectorAll(".r");
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)){
+    els.forEach(function(e){e.classList.add("in")});
+    return;
+  }
   var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+    entries.forEach(function(en){
+      if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);}
+    });
   },{threshold:.2});
   els.forEach(function(e){io.observe(e)});
 })();

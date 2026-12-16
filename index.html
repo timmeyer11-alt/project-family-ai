@@ -27,7 +27,10 @@
   --pfai-coral:#FF6F61;
   --pfai-near-black:#0B0F0E;
   --pfai-off-white:#FAFAF8;
+  --pfai-panel:#EFECE6;
   --pfai-white:#FFFFFF;
+  --pfai-line:rgba(27,67,50,.12);
+  --pfai-icon-well:#F8D0C8;
   --pfai-font-sans:"Inter","Helvetica Neue",Arial,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -47,10 +50,15 @@ main{
   flex:1;
   display:flex;
   flex-direction:column;
+  align-items:stretch;
+  width:100%;
+}
+.hero{
+  display:flex;
+  flex-direction:column;
   align-items:center;
-  justify-content:safe center;
   text-align:center;
-  padding:72px 28px 48px;
+  padding:72px 28px 8px;
 }
 .wordmark{
   font-size:15px;
@@ -111,8 +119,112 @@ h1{
   outline:3px solid var(--pfai-forest);
   outline-offset:3px;
 }
+.plain{
+  background:linear-gradient(180deg,var(--pfai-off-white) 0,var(--pfai-panel) 112px);
+  color:var(--pfai-near-black);
+  padding:96px 32px 88px;
+  scroll-margin-top:24px;
+}
+.plain-inner{max-width:1080px;margin:0 auto}
+.plain h2{
+  margin:0 auto;
+  max-width:12em;
+  text-align:center;
+  font-weight:600;
+  font-size:clamp(34px,4.4vw,52px);
+  line-height:1.12;
+  letter-spacing:-.03em;
+  color:var(--pfai-forest);
+  text-wrap:balance;
+}
+.plain-lead{
+  margin:24px auto 0;
+  max-width:38rem;
+  text-align:center;
+  font-size:clamp(20px,2vw,24px);
+  font-weight:500;
+  line-height:1.45;
+  letter-spacing:-.02em;
+  color:var(--pfai-forest);
+  text-wrap:balance;
+}
+.plain h3{
+  margin:64px 0 24px;
+  text-align:center;
+  font-weight:600;
+  font-size:20px;
+  line-height:1.3;
+  letter-spacing:-.02em;
+  color:var(--pfai-forest);
+}
+.services{
+  list-style:none;
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:24px;
+}
+.services li{
+  grid-column:span 2;
+  background:var(--pfai-white);
+  border:1px solid var(--pfai-line);
+  border-radius:18px;
+  padding:28px 26px 30px;
+  box-shadow:0 1px 2px rgba(11,15,14,.04);
+}
+.services li:nth-child(4){grid-column:2 / span 2}
+.services li:nth-child(5){grid-column:4 / span 2}
+.svc-icon{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:48px;
+  height:48px;
+  margin-bottom:16px;
+  border-radius:14px;
+  background:var(--pfai-icon-well);
+  color:var(--pfai-forest);
+}
+.svc-icon svg{width:26px;height:26px;display:block}
+.services p{
+  font-size:19px;
+  font-weight:500;
+  line-height:1.45;
+  color:var(--pfai-near-black);
+  text-wrap:pretty;
+}
+.app-note{
+  margin-top:40px;
+  padding:18px 28px 20px;
+  background:var(--pfai-white);
+  border:1px solid var(--pfai-line);
+  border-radius:18px;
+  text-align:center;
+  font-size:18px;
+  font-weight:500;
+  line-height:1.5;
+  letter-spacing:-.015em;
+  color:var(--pfai-near-black);
+  text-wrap:balance;
+}
+.app-note::before{
+  content:"";
+  display:block;
+  width:48px;
+  height:4px;
+  margin:0 auto 12px;
+  border-radius:999px;
+  background:var(--pfai-coral);
+}
+.plain-close{margin-top:48px;text-align:center}
+.plain-close p{
+  font-size:17px;
+  font-weight:400;
+  line-height:1.5;
+  color:var(--pfai-near-black);
+}
+.plain-close .btn{margin-top:18px}
 footer{
-  padding:8px 28px calc(32px + env(safe-area-inset-bottom,0px));
+  padding:72px 28px calc(48px + env(safe-area-inset-bottom,0px));
   text-align:center;
   color:var(--pfai-forest);
 }
@@ -128,28 +240,83 @@ footer{
 .d4{transition-delay:.6s}
 @media (prefers-reduced-motion:reduce){
   .js .r{opacity:1;transform:none;transition:none}
+  .btn{transition:none}
+}
+@media (max-width:980px){
+  .services{grid-template-columns:1fr 1fr}
+  .services li,
+  .services li:nth-child(4),
+  .services li:nth-child(5){grid-column:auto}
+  .services li:last-child{grid-column:1 / -1;width:calc(50% - 12px);justify-self:center}
+}
+@media (max-width:640px){
+  .services{grid-template-columns:1fr}
+  .services li:last-child{grid-column:auto;width:auto}
+  .app-note{padding:16px 18px 18px}
 }
 @media (max-width:520px){
-  main{padding:48px 24px 36px}
+  .hero{padding:48px 24px 4px}
   .wordmark{margin-bottom:32px}
   .logo{width:160px;margin-bottom:36px}
   .btn{padding:15px 24px}
+  .plain{padding:64px 20px 72px;background:linear-gradient(180deg,var(--pfai-off-white) 0,var(--pfai-panel) 80px)}
+  .plain h2{font-size:32px}
+  .plain h3{margin-top:40px;font-size:18px}
+  .plain-close{margin-top:36px}
+  footer{padding:56px 24px calc(40px + env(safe-area-inset-bottom,0px))}
 }
 @media (max-width:360px){
   h1{font-size:32px}
   .sub,.line{font-size:18px}
+  .plain h2{font-size:28px}
 }
 </style>
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <main>
-  <p class="wordmark r">Project Family.ai</p>
-  <div class="logo r"><img src="/brand/pfai-master-mark-peach-on-dark.png" alt="Project Family.ai logo: a forest green human profile joined to a coral profile with a circuit chip." width="1536" height="1024"></div>
-  <h1 class="r d1">Yes, AI happened.</h1>
-  <p class="sub r d2">Few were taught how to use it.</p>
-  <p class="line r d3">We're here to help.</p>
-  <a class="btn r d4" href="mailto:tim@projectfamilyai.com?subject=Hello">Start here</a>
+  <div class="hero">
+    <p class="wordmark r">Project Family.ai</p>
+    <div class="logo r"><img src="/brand/pfai-master-mark-peach-on-dark.png" alt="Project Family.ai logo: a forest green human profile joined to a coral profile with a circuit chip." width="1536" height="1024"></div>
+    <h1 class="r d1">Yes, AI happened.</h1>
+    <p class="sub r d2">Few were taught how to use it.</p>
+    <p class="line r d3">We're here to help.</p>
+    <a class="btn r d4" href="mailto:tim@projectfamilyai.com?subject=Hello">Start here</a>
+  </div>
+  <section class="plain" id="ai-in-plain-words" aria-labelledby="plain-words-heading">
+    <div class="plain-inner">
+      <h2 id="plain-words-heading">AI in plain words, for every generation</h2>
+      <p class="plain-lead">Project Family.ai helps people put AI to work, in plain language and without the jargon.</p>
+      <h3>What we do</h3>
+      <ul class="services">
+        <li>
+          <span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="7.4" r="2.5"/><path d="M3.6 17.6c.85-2.8 2.6-4.1 4.4-4.1s3.55 1.3 4.4 4.1"/><circle cx="16.6" cy="8" r="2.1"/><path d="M13.7 17.6c.5-2 1.75-3 3.2-3 1.35 0 2.5.95 3 2.6"/></svg></span>
+          <p>One-on-one AI consulting for executives, business owners and families</p>
+        </li>
+        <li>
+          <span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2.2" fill="var(--pfai-icon-well)"/><circle cx="15" cy="12" r="2.2" fill="var(--pfai-icon-well)"/><circle cx="10" cy="17" r="2.2" fill="var(--pfai-icon-well)"/></svg></span>
+          <p>Help choosing the right AI tools for the work you actually do</p>
+        </li>
+        <li>
+          <span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="5.5" height="6" rx="1.5"/><rect x="15.5" y="3" width="5.5" height="6" rx="1.5"/><rect x="15.5" y="15" width="5.5" height="6" rx="1.5"/><path d="M8.5 12H12V6h3.5M12 12v6h3.5"/></svg></span>
+          <p>AI agent workflows that take repeatable, knowledge-based tasks off your plate</p>
+        </li>
+        <li>
+          <span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.2C9.7 4.8 7 4.4 4 4.8v12.2c3-.4 5.7 0 8 1.5 2.3-1.5 5-1.9 8-1.5V4.8c-3-.4-5.7 0-8 1.4z"/><path d="M12 6.2v12.3"/></svg></span>
+          <p>Hands-on AI training, one idea at a time</p>
+        </li>
+        <li>
+          <span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.2v1.8"/><path d="M6.2 16.2a5.8 5.8 0 0 1 11.6 0"/><path d="M4.6 16.2h14.8"/><path d="M10.2 16.4a1.8 1.8 0 0 0 3.6 0"/></svg></span>
+          <p>Executive concierge support for busy leaders</p>
+        </li>
+      </ul>
+      <p class="app-note">We're also building ProjectFamily.ai, an app that teaches AI to kids, parents and grandparents who have never used it.</p>
+      <div class="plain-close">
+        <p>Serving clients across North America.</p>
+        <a class="btn" href="mailto:tim@projectfamilyai.com?subject=Hello">Start a conversation</a>
+      </div>
+    </div>
+  </section>
 </main>
 <footer>
   <p class="tagline">AI, taught simply. For you and your family.</p>

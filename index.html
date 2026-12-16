@@ -27,6 +27,7 @@
   --pfai-coral:#FF6F61;
   --pfai-near-black:#0B0F0E;
   --pfai-off-white:#FAFAF8;
+  --pfai-panel:#EFECE6;
   --pfai-white:#FFFFFF;
   --pfai-font-sans:"Inter","Helvetica Neue",Arial,sans-serif;
 }
@@ -47,10 +48,15 @@ main{
   flex:1;
   display:flex;
   flex-direction:column;
+  align-items:stretch;
+  width:100%;
+}
+.hero{
+  display:flex;
+  flex-direction:column;
   align-items:center;
-  justify-content:safe center;
   text-align:center;
-  padding:72px 28px 48px;
+  padding:72px 28px 56px;
 }
 .wordmark{
   font-size:15px;
@@ -111,6 +117,74 @@ h1{
   outline:3px solid var(--pfai-forest);
   outline-offset:3px;
 }
+.plain{
+  background:var(--pfai-panel);
+  color:var(--pfai-near-black);
+  padding:64px 28px 72px;
+  scroll-margin-top:24px;
+}
+.plain-inner{
+  max-width:40rem;
+  margin:0 auto;
+  text-align:left;
+}
+.plain h2{
+  font-weight:600;
+  font-size:clamp(30px,4vw,42px);
+  line-height:1.15;
+  letter-spacing:-.03em;
+  color:var(--pfai-forest);
+  text-wrap:balance;
+}
+.plain h3{
+  margin-top:32px;
+  font-weight:600;
+  font-size:20px;
+  line-height:1.3;
+  letter-spacing:-.02em;
+  color:var(--pfai-forest);
+}
+.plain p,.plain li{
+  font-size:18px;
+  font-weight:400;
+  line-height:1.6;
+  color:var(--pfai-near-black);
+}
+.plain h2+p{margin-top:18px}
+.plain p+p{margin-top:16px}
+.plain ul{
+  list-style:none;
+  margin-top:14px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.plain ul+p{margin-top:28px}
+.plain li{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+}
+.plain li::before{
+  content:"";
+  width:6px;
+  height:6px;
+  margin-top:0.55em;
+  border-radius:50%;
+  background:var(--pfai-forest);
+  flex:none;
+}
+.plain a{
+  color:var(--pfai-forest);
+  font-weight:600;
+  text-underline-offset:0.18em;
+}
+.plain a:hover{color:var(--pfai-near-black)}
+.plain a:focus-visible{
+  outline:3px solid var(--pfai-forest);
+  outline-offset:3px;
+  border-radius:2px;
+}
 footer{
   padding:8px 28px calc(32px + env(safe-area-inset-bottom,0px));
   text-align:center;
@@ -130,10 +204,13 @@ footer{
   .js .r{opacity:1;transform:none;transition:none}
 }
 @media (max-width:520px){
-  main{padding:48px 24px 36px}
+  .hero{padding:48px 24px 40px}
   .wordmark{margin-bottom:32px}
   .logo{width:160px;margin-bottom:36px}
   .btn{padding:15px 24px}
+  .plain{padding:48px 24px 56px}
+  .plain h3{margin-top:28px;font-size:18px}
+  .plain p,.plain li{font-size:17px}
 }
 @media (max-width:360px){
   h1{font-size:32px}
@@ -144,12 +221,30 @@ footer{
 </head>
 <body>
 <main>
-  <p class="wordmark r">Project Family.ai</p>
-  <div class="logo r"><img src="/brand/pfai-master-mark-peach-on-dark.png" alt="Project Family.ai logo: a forest green human profile joined to a coral profile with a circuit chip." width="1536" height="1024"></div>
-  <h1 class="r d1">Yes, AI happened.</h1>
-  <p class="sub r d2">Few were taught how to use it.</p>
-  <p class="line r d3">We're here to help.</p>
-  <a class="btn r d4" href="mailto:tim@projectfamilyai.com?subject=Hello">Start here</a>
+  <div class="hero">
+    <p class="wordmark r">Project Family.ai</p>
+    <div class="logo r"><img src="/brand/pfai-master-mark-peach-on-dark.png" alt="Project Family.ai logo: a forest green human profile joined to a coral profile with a circuit chip." width="1536" height="1024"></div>
+    <h1 class="r d1">Yes, AI happened.</h1>
+    <p class="sub r d2">Few were taught how to use it.</p>
+    <p class="line r d3">We're here to help.</p>
+    <a class="btn r d4" href="mailto:tim@projectfamilyai.com?subject=Hello">Start here</a>
+  </div>
+  <section class="plain" id="ai-in-plain-words" aria-labelledby="plain-words-heading">
+    <div class="plain-inner">
+      <h2 id="plain-words-heading">AI in plain words, for every generation</h2>
+      <p>Project Family.ai helps people put AI to work, in plain language and without the jargon.</p>
+      <h3>What we do</h3>
+      <ul>
+        <li>One-on-one AI consulting for executives, business owners and families</li>
+        <li>Help choosing the right AI tools for the work you actually do</li>
+        <li>AI agent workflows that take repeatable, knowledge-based tasks off your plate</li>
+        <li>Hands-on AI training, one idea at a time</li>
+        <li>Executive concierge support for busy leaders</li>
+      </ul>
+      <p>We're also building ProjectFamily.ai, an app that teaches AI to kids, parents and grandparents who have never used it.</p>
+      <p>Serving clients across North America. <a href="mailto:tim@projectfamilyai.com?subject=Hello">Start a conversation</a>.</p>
+    </div>
+  </section>
 </main>
 <footer>
   <p class="tagline">AI, taught simply. For you and your family.</p>
